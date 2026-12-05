@@ -51,7 +51,7 @@ h2{font-size:clamp(28px,3.6vw,40px)}
 </style>
 <header class="top"><div class="wrap">
   <a class="brand" href="#inicio"><img src="img/logo-azu-chico.png" alt="">Pasatiempos Azu</a>
-  <nav class="nav" aria-label="Secciones"><a href="#catalogo">Productos</a><a href="#como">Cómo pedir</a><a href="#listos">Listos para llevar</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#catalogo">Modelos</a><a href="#personalizado">Personalizados</a><a href="#como">Cómo pedir</a><a href="#listos">Listos para llevar</a></nav>
   <a class="btn wa" id="topWa" href="https://wa.me/5491158234457">WhatsApp</a>
 </div></header>
 
@@ -76,7 +76,7 @@ h2{font-size:clamp(28px,3.6vw,40px)}
       <p class="strong">Cada pieza la hace Azu, una por una, con paciencia y amor.</p>
       <p>Trabaja únicamente por pedido: elegís el diseño que te guste y la tela entre las que tenga en stock.</p>
       <p>Una vez elegido el modelo, precio o una tela distinta se coordinan con ella por WhatsApp.</p>
-      <div class="acts"><a class="btn rose" href="#catalogo">Ver productos</a><a class="btn line" href="#como">Cómo pedir</a></div>
+      <div class="acts"><a class="btn rose" href="#catalogo">Ver modelos</a><a class="btn line" href="#personalizado">Pedido personalizado</a></div>
     </div>
   </div>
   
@@ -108,22 +108,70 @@ h2{font-size:clamp(28px,3.6vw,40px)}
 
 <style>
 #como{background:var(--sage-bg)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);list-style:none;margin:0;padding:0}
-.steps svg{width:52px;height:52px;margin-bottom:10px}
-.steps h3{font-size:20px;margin-bottom:6px}.steps p{margin:0;color:var(--soft)}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.way h3{font-size:22px;margin:0 0 4px}
+.way .sub{color:var(--soft);margin:0 0 16px}
+.way ol{margin:0 0 20px;padding:0;list-style:none;counter-reset:n}
+.way li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;margin:0 0 12px}
+.way li::before{content:counter(n);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--rose2);font-weight:800}
+.way li b{display:block}.way li span{color:var(--soft)}
+.ways .way+.way{border-left:1px solid #d7e2d4;padding-left:clamp(28px,5vw,72px)}
+@media(max-width:760px){.ways{grid-template-columns:1fr}.ways .way+.way{border-left:0;padding-left:0;border-top:1px solid #d7e2d4;padding-top:28px}}
 </style>
 <section class="band" id="como"><div class="wrap">
   <h2>Cómo pedir</h2>
-  <p class="lead">Simple: elegís acá, charlás con Azu por WhatsApp y listo.</p>
-  <ol class="steps">
-    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fff"/><path d="M17 20h18l-2 16H19z" fill="none" stroke="#cf6b62" stroke-width="2.5" stroke-linejoin="round"/><path d="M21 20c0-4 2-6 5-6s5 2 5 6" fill="none" stroke="#cf6b62" stroke-width="2.5"/></svg>
-      <h3>Elegí el modelo</h3><p>Mirá los productos y sumá a tu pedido los que te gusten, con la cantidad que quieras.</p></li>
-    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fff"/><path d="M15 34l2-6a11 11 0 1 1 4 4z" fill="none" stroke="#1fa855" stroke-width="2.5" stroke-linejoin="round"/></svg>
-      <h3>Mandalo por WhatsApp</h3><p>Tocá "Pedir por WhatsApp" y el mensaje con tu pedido se escribe solo.</p></li>
-    <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fff"/><path d="M15 17h22v18H15z" fill="none" stroke="#6f9470" stroke-width="2.5"/><path d="M15 23h22M15 29h22M22 17v18M30 17v18" stroke="#6f9470" stroke-width="1.5" opacity=".6"/></svg>
-      <h3>Elegí la tela con Azu</h3><p>Ella te muestra las telas que tiene en stock en ese momento y te pasa precio y tiempo de entrega.</p></li>
-  </ol>
+  <p class="lead">Hay dos formas de hacerle un pedido a Azu.</p>
+  <div class="ways">
+    <div class="way">
+      <h3>Por modelo</h3><p class="sub">Elegís uno de los modelos que ya hace.</p>
+      <ol>
+        <li><div><b>Elegí el modelo</b><span>Mirá los productos y sumá a tu pedido los que te gusten.</span></div></li>
+        <li><div><b>Mandalo por WhatsApp</b><span>Tocá "Pedir por WhatsApp" y el mensaje se escribe solo.</span></div></li>
+        <li><div><b>Elegí la tela con Azu</b><span>Te muestra las telas que tiene en stock y te pasa precio y tiempo de entrega.</span></div></li>
+      </ol>
+      <a class="btn rose" href="#catalogo">Ver modelos</a>
+    </div>
+    <div class="way">
+      <h3>Pedido personalizado</h3><p class="sub">¿Querés algo distinto a los modelos? Azu también hace piezas a medida.</p>
+      <ol>
+        <li><div><b>Contale tu idea</b><span>Qué necesitás, para qué lo vas a usar y, si sabés, las medidas.</span></div></li>
+        <li><div><b>Mandale fotos de referencia</b><span>Si tenés alguna imagen de lo que imaginás, ayuda un montón.</span></div></li>
+        <li><div><b>Lo definen juntas</b><span>Azu te dice si se puede hacer, en qué tela, cuánto sale y cuándo está.</span></div></li>
+      </ol>
+      <a class="btn line" href="#personalizado">Pedir algo personalizado</a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#personalizado{border-top:1px solid var(--line)}
+.custom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.custom .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.custom .pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+.form{display:flex;flex-direction:column;gap:14px;background:var(--rose-bg);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.form label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.form label small{font-weight:400;color:var(--soft)}
+.form textarea,.form input{font:16px Nunito,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid #ead8d3;background:#fff;color:var(--ink);width:100%}
+.form textarea{min-height:110px;resize:vertical}
+.form .hint{font-size:14px;color:var(--soft);margin:0}
+.form .err{color:var(--rose2);font-size:14px;margin:0;min-height:1em}
+@media(max-width:760px){.custom{grid-template-columns:1fr}}
+</style>
+<section class="band" id="personalizado"><div class="wrap custom">
+  <div>
+    <h2>¿Querés algo distinto?</h2>
+    <p class="lead">Además de sus modelos, Azu hace pedidos personalizados: un organizador para algo puntual, otra medida, un regalo especial. Contale tu idea y lo charlan por WhatsApp.</p>
+    <div class="pics" aria-hidden="true"><img src="img/reposera-uso.jpg" alt="" loading="lazy"><img src="img/set-yerbero.jpg" alt="" loading="lazy"><img src="img/portapinceles.jpg" alt="" loading="lazy"><img src="img/redondos.jpg" alt="" loading="lazy"></div>
+  </div>
+  <form class="form" id="cForm" novalidate>
+    <label>¿Qué te gustaría que te haga?<textarea id="cQue" placeholder="Ej.: un organizador para las agujas de tejer, con bolsillos y cierre"></textarea></label>
+    <label>¿Para qué lo vas a usar? <small>(opcional)</small><input id="cUso" placeholder="Ej.: para llevar al taller"></label>
+    <label>Medidas aproximadas <small>(opcional)</small><input id="cMed" placeholder="Ej.: 30 x 20 cm"></label>
+    <label>Tu nombre <small>(opcional)</small><input id="cNom" autocomplete="name"></label>
+    <p class="err" id="cErr" role="alert"></p>
+    <button class="btn wa" type="submit">Contarle mi idea por WhatsApp</button>
+    <p class="hint">Si tenés fotos de referencia, mandáselas en el mismo chat.</p>
+  </form>
 </div></section>
 
 <style>
@@ -310,6 +358,12 @@ $('items').addEventListener('click',e=>{const r=e.target.closest('[data-k]');if(
 $('det').addEventListener('input',bar);
 $('topWa').href=WA+encodeURIComponent('¡Hola Azu! Vi tu página y tengo una consulta.');
 $('readyWa').href=WA+encodeURIComponent('¡Hola Azu! Vi tu página. ¿Qué tenés listo para entregar hoy?');
+$('cForm').addEventListener('submit',e=>{e.preventDefault();const q=$('cQue').value.trim();
+  if(!q){$('cErr').textContent='Contanos qué te gustaría que te haga.';$('cQue').focus();return}$('cErr').textContent='';
+  const l=['¡Hola Azu! Vi tu página y quiero hacerte un pedido personalizado:','','Qué me gustaría: '+q];
+  const u=$('cUso').value.trim(),m=$('cMed').value.trim(),n=$('cNom').value.trim();
+  if(u)l.push('Para qué lo voy a usar: '+u);if(m)l.push('Medidas aproximadas: '+m);if(n)l.push('','Soy '+n+'.');
+  const url=WA+encodeURIComponent(l.join('\n'));const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(byId(h))openP(h)};
 window.addEventListener('hashchange',fromHash);
 chips();grid();bar();fromHash();
