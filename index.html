@@ -6,7 +6,7 @@
 <title>Pasatiempos Azu</title>
 <meta name="description" content="Bolsos, neceseres, portacosméticos, organizadores y cartucheras hechos a mano, con la tela que elijas. Pedidos por WhatsApp.">
 <meta property="og:title" content="Pasatiempos Azu — hecho a mano, con la tela que elijas">
-<meta property="og:description" content="Elegí el modelo, elegí la tela y pedilo por WhatsApp.">
+<meta property="og:description" content="Elegí el modelo y pedilo por WhatsApp. La tela la elegís con Azu según lo que haya en stock.">
 <meta property="og:image" content="https://1fleuur.github.io/pasatiempos-azu/img/compartir.jpg">
 <meta property="og:url" content="https://1fleuur.github.io/pasatiempos-azu/">
 <meta property="og:type" content="website">
@@ -52,7 +52,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 </style>
 <header class="top"><div class="wrap">
   <a class="brand" href="#inicio"><img src="img/logo.png" alt="">Pasatiempos Azu</a>
-  <nav class="nav"><a href="#como">Cómo pedir</a><a href="#catalogo">Modelos</a><a href="#telas">Telas</a><a href="#probador">Probador</a><a href="#listos">Listos para llevar</a></nav>
+  <nav class="nav"><a href="#como">Cómo pedir</a><a href="#catalogo">Modelos</a><a href="#listos">Listos para llevar</a></nav>
   <a class="btn wa" href="https://wa.me/5491158234457" id="topWa">WhatsApp</a>
 </div></header>
 
@@ -71,14 +71,14 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 <section class="band" id="inicio"><div class="wrap hero">
   <div>
     <h1>Hecho a mano, <span>con la tela que elijas</span></h1>
-    <p>Bolsos, neceseres, portacosméticos, organizadores y cartucheras cosidos uno por uno. Elegís el modelo, elegís la tela y Azu te lo hace a medida.</p>
-    <div class="acts"><a class="btn wa" href="#catalogo">Armar mi pedido</a><a class="btn ghost" href="#telas">Ver telas</a></div>
+    <p>Bolsos, neceseres, portacosméticos, organizadores y cartucheras cosidos uno por uno. Elegís el modelo, después elegís la tela entre las que Azu tenga en ese momento, y te lo hace a medida.</p>
+    <div class="acts"><a class="btn wa" href="#catalogo">Armar mi pedido</a><a class="btn ghost" href="#como">Cómo pedir</a></div>
   </div>
   <div class="collage" aria-hidden="true">
     <figure class="c1"><img src="img/enrollable-corgi.jpg" alt=""></figure>
     <figure class="c2"><img src="img/neceser-trio.jpg" alt=""></figure>
     <figure class="c3"><img src="img/bolso-floral-amarillo.jpg" alt=""></figure>
-    <figure class="c4"><img src="img/tela-amapolas.jpg" alt=""></figure>
+    <figure class="c4"><img src="img/set-mariposas.jpg" alt=""></figure>
   </div>
 </div></section>
 
@@ -94,8 +94,8 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
   <h2>Cómo pedir</h2>
   <ol class="steps">
     <li><b>Elegí el modelo</b><p>Tocá "Lo quiero" en el modelo que te guste. Podés sumar todos los que quieras.</p></li>
-    <li><b>Elegí la tela</b><p>Mirá el muestrario y marcá tu favorita. Si buscás otra, la charlamos.</p></li>
-    <li><b>Mandalo por WhatsApp</b><p>Se arma el mensaje solo. Azu te responde con precio y tiempo de entrega.</p></li>
+    <li><b>Mandalo por WhatsApp</b><p>Tocá "Pedir por WhatsApp": el mensaje con tu pedido se arma solo.</p></li>
+    <li><b>Elegí la tela</b><p>Azu te muestra las telas que tiene en stock en ese momento y te pasa precio y tiempo de entrega.</p></li>
   </ol>
 </div></section>
 
@@ -117,63 +117,9 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 </style>
 <section class="band" id="catalogo"><div class="wrap">
   <h2>Modelos</h2>
-  <p class="lead">Cada modelo se puede hacer en la tela que quieras. Las fotos son trabajos que ya hizo: deslizá para ver más.</p>
+  <p class="lead">Las fotos son trabajos que ya hizo: deslizá para ver más. Cada modelo se hace en la tela que elijas entre las que haya en stock.</p>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
-</div></section>
-
-<style>
-#telas{background:var(--mint-bg)}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
-.tela{all:unset;cursor:pointer;display:block;background:var(--card);border-radius:18px;padding:6px;border:3px dashed transparent;text-align:center}
-.tela img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:13px;display:block}
-.tela span{display:block;font-weight:600;font-size:14px;padding:6px 4px 2px}
-.tela[aria-pressed=true]{border-color:var(--mint)}
-.tela:focus-visible{outline:3px solid var(--mus)}
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.more img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block}
-.note{font-size:14px;color:var(--soft);margin-top:14px}
-</style>
-<section class="band" id="telas"><div class="wrap">
-  <h2 style="color:var(--mint)">Elegí tu tela</h2>
-  <p class="lead">Una muestra de las telas que suele usar. Van cambiando según lo que consigue, así que si no ves la que buscás, preguntá.</p>
-  <div class="sw" id="sw"></div>
-  <div class="more" aria-label="Más telas">
-    <img src="img/tela-surtido-1.jpg" alt="Surtido de telas floreadas" loading="lazy">
-    <img src="img/tela-surtido-2.jpg" alt="Surtido de telas cuadrillé y corazones" loading="lazy">
-    <img src="img/tela-surtido-3.jpg" alt="Surtido de telas estampadas" loading="lazy">
-  </div>
-  <p class="note">…y muchas más. La disponibilidad se confirma al hacer el pedido.</p>
-</div></section>
-
-<style>
-.prob{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
-.stage{background:var(--card);border-radius:28px;border:3px dashed var(--rose);padding:10px;position:sticky;top:84px}
-.stage canvas{width:100%;height:auto;display:block;border-radius:18px;transition:opacity .2s}.stage canvas.busy{opacity:.6}
-.stage p{margin:4px 8px 6px;font-size:13px;color:var(--soft);text-align:center}
-.ctl h3{font-size:16px;margin:18px 0 8px}.ctl h3:first-child{margin-top:0}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.mini{all:unset;cursor:pointer;width:54px;height:54px;border-radius:14px;background-size:cover;background-position:center;border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
-.mini[aria-pressed=true]{border-color:var(--mint);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--mint)}
-.dot{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
-.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-.mini:focus-visible,.dot:focus-visible{outline:3px solid var(--mus)}
-.sel-txt{margin:14px 0;font-weight:600}
-@media(max-width:760px){.prob{grid-template-columns:1fr}.stage{position:static}.stage canvas{max-height:46vh;width:auto;max-width:100%;margin:0 auto}}
-</style>
-<section class="band" id="probador"><div class="wrap">
-  <h2>Mirá cómo queda</h2>
-  <p class="lead">Elegí un modelo, una tela y el color del ribete, y mirá una vista previa antes de pedir.</p>
-  <div class="prob">
-    <div class="stage"><canvas id="pvCan" role="img" width="750" height="1000"></canvas><p id="pvNote">Simulación sobre una foto real de un trabajo de Azu. El resultado final puede variar según el corte de la tela.</p></div>
-    <div class="ctl">
-      <h3>Modelo</h3><div class="chips" id="pvM" style="padding:0"></div>
-      <h3>Tela</h3><div class="row" id="pvT"></div>
-      <h3>Color del ribete y manijas</h3><div class="row" id="pvR"></div>
-      <p class="sel-txt" id="pvTxt"></p>
-      <button class="btn wa" id="pvAdd">Sumar al pedido</button>
-    </div>
-  </div>
 </div></section>
 
 <style>
@@ -262,42 +208,8 @@ const P=[
  {c:'Casa',n:'Estuches redondos',d:'Estuches con tapa y cierre para guardar de todo.',f:['redondos','redondos-2']},
  {c:'Combos',n:'Combos combinados',d:'Bolso, neceser y funda en la misma tela. Un regalo que no falla.',f:['set-mariposas','set-naranja']},
 ];
-const T=[['tela-amapolas','Amapolas'],['tela-flores-negro','Flores sobre negro'],['tela-gatos','Gatitos'],['tela-lunas','Soles y lunas'],['tela-mariposas-lila','Mariposas lilas'],['tela-arcoiris','Arcoíris'],['tela-flores-azul','Flores en azul'],['tela-mariposas-noche','Mariposas de noche'],['tela-flores-rosa','Flores rosadas'],['tela-vaquitas','Vaquitas de San Antonio']];
-const RIB=[['Rosa','#e0577a'],['Fucsia','#c2185b'],['Naranja','#f07b3f'],['Rojo','#d93a35'],['Amarillo','#f2c230'],['Verde','#7cc242'],['Celeste','#4aa8e0'],['Violeta','#7b4fc9'],['Lila','#b39ddb'],['Negro','#2b2b2b']];
-const PH={tote:{base:'bolso-floral-amarillo',w:750,h:1000,box:[54,188,657,742,1],ribL:.675},enr:{base:'enrollable-corgi',w:1000,h:973,box:[41,93,865,742,0.7],ribL:.506},nec:{base:'neceser-floral',w:1000,h:778,box:[87,87,799,650,0.9],ribL:.215},fun:{base:'carpeta-ositos',w:773,h:1000,box:[144,102,406,536,1],ribL:.57}};
-const PV=[{n:'Bolso tote',pi:4,k:'tote'},{n:'Portacosméticos enrollable',pi:0,k:'enr'},{n:'Neceser',pi:3,k:'nec'},{n:'Funda para carpeta',pi:9,k:'fun'}];
-const imgC={},pixC={};
-const loadImg=src=>imgC[src]||(imgC[src]=new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src}));
-function px(img,w,h,box){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
-  if(box){const[bx,by,bw,bh,z]=box,iw=img.naturalWidth,ih=img.naturalHeight,s=Math.max(bw/iw,bh/ih)*z,tw=iw*s,th=ih*s;
-    for(let j=0;by+j*th<by+bh;j++)for(let i=0;bx+i*tw<bx+bw;i++){x.save();x.translate(bx+i*tw+(i%2?tw:0),by+j*th+(j%2?th:0));x.scale(i%2?-1:1,j%2?-1:1);x.drawImage(img,0,0,tw,th);x.restore()}
-  }else x.drawImage(img,0,0,w,h);
-  return x.getImageData(0,0,w,h).data}
-const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
-let pvSeq=0;
-async function pvPaint(){
-  const seq=++pvSeq,k=PV[pv.m].k,m=PH[k],[f]=T[pv.t],rc=hex(RIB[pv.r][1]);
-  const cv=$('pvCan');cv.classList.add('busy');
-  try{
-    const kb=k+'|b',km=k+'|m',kf=k+'|'+f;
-    if(!pixC[kb])pixC[kb]=px(await loadImg('img/'+m.base+'.jpg'),m.w,m.h);
-    if(!pixC[km])pixC[km]=px(await loadImg('img/map-'+k+'.png'),m.w,m.h);
-    if(!pixC[kf])pixC[kf]=px(await loadImg('img/'+f+'.jpg'),m.w,m.h,m.box);
-    if(seq!==pvSeq)return;
-    const B=pixC[kb],M=pixC[km],F=pixC[kf];cv.width=m.w;cv.height=m.h;
-    const ctx=cv.getContext('2d'),out=ctx.createImageData(m.w,m.h),O=out.data;
-    for(let i=0;i<O.length;i+=4){
-      const fa=M[i]/255,ra=M[i+1]/255,sh=M[i+2]/127.5*.94,L=(.299*B[i]+.587*B[i+1]+.114*B[i+2])/255/m.ribL;
-      for(let c=0;c<3;c++){let v=B[i+c]*(1-fa)+F[i+c]*sh*fa;v=v*(1-ra)+Math.min(255,rc[c]*L)*ra;O[i+c]=v}
-      O[i+3]=255}
-    ctx.putImageData(out,0,0);
-  }catch(e){$('pvNote').textContent='No se pudo cargar la vista previa. Probá recargar la página.'}
-  cv.classList.remove('busy');
-}
-let pv={m:0,t:0,r:0};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
-const OTRA='Otra (la charlamos)';
 let items=[],act=-1,cat='Todos';
 try{const s=JSON.parse(localStorage.getItem('azu-pedido')||'[]');if(Array.isArray(s))items=s.filter(x=>P[x.m]&&x.q>0);act=items.length-1}catch(e){}
 const save=()=>{try{localStorage.setItem('azu-pedido',JSON.stringify(items))}catch(e){}};
@@ -309,25 +221,23 @@ function grid(){
   $('grid').innerHTML=P.map((p,i)=>(cat==='Todos'||p.c===cat)?`<article class="card${count(i)?' sel':''}">
    <div class="shots" data-i="${i}">${p.f.map((f,k)=>`<img src="img/${f}.jpg" alt="${esc(p.n)} ${k+1}" loading="lazy">`).join('')}</div>
    ${p.f.length>1?`<div class="dots" id="d${i}">${p.f.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`:''}
-   <div class="body"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="cbtn"><button class="btn" data-m="${i}">${count(i)?`En tu pedido (${count(i)}) · Sumar otro`:'Lo quiero'}</button>${PV.findIndex(v=>v.pi===i)>=0?`<button class="btn ghost" data-pv="${PV.findIndex(v=>v.pi===i)}">Probar telas</button>`:''}</div></div></article>`:'').join('');
+   <div class="body"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="cbtn"><button class="btn" data-m="${i}">${count(i)?`En tu pedido (${count(i)}) · Sumar otro`:'Lo quiero'}</button></div></div></article>`:'').join('');
   document.querySelectorAll('.shots').forEach(s=>s.addEventListener('scroll',()=>{const d=$('d'+s.dataset.i);if(!d)return;const k=Math.round(s.scrollLeft/s.clientWidth);[...d.children].forEach((e,j)=>e.classList.toggle('on',j===k))},{passive:true}));
 }
-function sw(){const cur=items[act]?.t;$('sw').innerHTML=T.map(([f,n],i)=>`<button class="tela" aria-pressed="${cur===n}" data-t="${i}"><img src="img/${f}.jpg" alt="" loading="lazy"><span>${esc(n)}</span></button>`).join('')+`<button class="tela" aria-pressed="${cur===OTRA}" data-t="x"><img src="img/tela-surtido-3.jpg" alt="" loading="lazy"><span>Otra tela</span></button>`}
 function msg(){
   const l=['¡Hola Azu! Vi tu página y quiero hacer un pedido:'];
-  items.forEach((x,k)=>l.push(`${k+1}. ${P[x.m].n} — tela: ${x.t||'a definir'}${x.r?`, ribete ${x.r.toLowerCase()}`:''}${x.q>1?` (x${x.q})`:''}`));
+  items.forEach((x,k)=>l.push(`${k+1}. ${P[x.m].n}${x.q>1?` (x${x.q})`:''}`));
+  l.push('','¿Me mostrás qué telas tenés en stock?');
   const d=$('det').value.trim();if(d)l.push('','Detalle: '+d);
   return l.join('\n');
 }
-const opts=sel=>['',...T.map(t=>t[1]),OTRA].map(n=>`<option value="${esc(n)}"${n===(sel||'')?' selected':''}>${n?esc(n):'Elegí la tela…'}</option>`).join('');
 function bar(){
   const n=items.reduce((a,x)=>a+x.q,0),open=$('bar').classList.contains('open');
   $('sum').innerHTML=n?`<span class="n">${n}</span> Tu pedido <small>${n===1?'1 producto':n+' productos'}</small><span class="arr">${open?'Cerrar ▾':'Ver y editar ▴'}</span>`:`<span class="n">0</span> <small>Tu pedido está vacío: tocá "Lo quiero" en un modelo</small>`;
   $('sum').setAttribute('aria-expanded',open);
-  $('items').innerHTML=items.length?items.map((x,k)=>`<div class="it${k===act?' act':''}" data-k="${k}"><b>${esc(P[x.m].n)}${x.r?` <small style="font-weight:600;color:var(--soft)">· ribete ${esc(x.r)}</small>`:''}</b>
+  $('items').innerHTML=items.length?items.map((x,k)=>`<div class="it${k===act?' act':''}" data-k="${k}"><b>${esc(P[x.m].n)}</b>
     <div class="qty"><button data-q="-1" aria-label="Uno menos">−</button><span>${x.q}</span><button data-q="1" aria-label="Uno más">+</button></div>
-    <button class="rm" data-rm aria-label="Quitar ${esc(P[x.m].n)}">×</button>
-    <select aria-label="Tela para ${esc(P[x.m].n)}">${opts(x.t)}</select></div>`).join(''):'<p class="empty">Todavía no agregaste nada.</p>';
+    <button class="rm" data-rm aria-label="Quitar ${esc(P[x.m].n)}">×</button></div>`).join(''):'<p class="empty">Todavía no agregaste nada.</p>';
   const s=$('send');s.setAttribute('aria-disabled',!n);s.href=n?'https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg()):'#';
   save();
 }
@@ -335,41 +245,21 @@ $('readyWa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('¡Hola Azu
 $('topWa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('¡Hola Azu! Vi tu página y tengo una consulta.');
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;chips();grid()});
 $('grid').addEventListener('click',e=>{
-  if(e.target.closest('[data-pv]'))return;
   const b=e.target.closest('[data-m]');
-  if(b){const i=+b.dataset.m;items.push({m:i,t:null,q:1});act=items.length-1;grid();sw();bar();toast(`Sumaste: ${P[i].n}. Ahora elegí la tela 👇`);setTimeout(()=>$('telas').scrollIntoView(),700);return}
+  if(b){const i=+b.dataset.m;items.push({m:i,q:1});act=items.length-1;grid();bar();toast(`Sumaste: ${P[i].n}. La tela la elegís por WhatsApp`);return}
   const im=e.target.closest('.shots img');if(im){$('lbImg').src=im.src;$('lbImg').alt=im.alt;$('lb').classList.add('open');$('lbX').focus()}
 });
-$('sw').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const n=b.dataset.t==='x'?OTRA:T[+b.dataset.t][1];
-  if(!items[act]){toast('Primero elegí un modelo y después la tela');$('catalogo').scrollIntoView();return}
-  items[act].t=n;sw();bar();toast(`Listo: ${P[items[act].m].n} en tela ${n}. Podés sumar otro modelo.`)});
 $('sum').addEventListener('click',()=>{if(!items.length){$('catalogo').scrollIntoView();return}$('bar').classList.toggle('open');bar()});
 $('items').addEventListener('click',e=>{const r=e.target.closest('[data-k]');if(!r)return;const k=+r.dataset.k;
   const q=e.target.closest('[data-q]');
   if(q){items[k].q=Math.max(1,Math.min(20,items[k].q+ +q.dataset.q))}
   else if(e.target.closest('[data-rm]')){items.splice(k,1);if(act>=items.length)act=items.length-1;else if(act>k)act--}
-  else if(e.target.tagName!=='SELECT'){act=k;sw();toast('Elegí la tela para este producto');}
-  grid();sw();bar()});
-$('items').addEventListener('change',e=>{const r=e.target.closest('[data-k]');if(!r)return;items[+r.dataset.k].t=e.target.value||null;act=+r.dataset.k;sw();bar()});
+  grid();bar()});
 $('det').addEventListener('input',bar);
 const close=()=>$('lb').classList.remove('open');
 $('lbX').addEventListener('click',close);$('lb').addEventListener('click',e=>{if(e.target===$('lb'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-function pvRender(){
-  const m=PV[pv.m],[f,tn]=T[pv.t],[rn,rc]=RIB[pv.r];
-  $('pvCan').setAttribute('aria-label',`${m.n} en tela ${tn} con ribete ${rn}`);pvPaint();
-  $('pvM').innerHTML=PV.map((v,k)=>`<button class="chip" aria-pressed="${k===pv.m}" data-k="${k}">${esc(v.n)}</button>`).join('');
-  $('pvT').innerHTML=T.map(([f2,n],k)=>`<button class="mini" aria-pressed="${k===pv.t}" data-k="${k}" title="${esc(n)}" aria-label="Tela ${esc(n)}" style="background-image:url(img/${f2}.jpg)"></button>`).join('');
-  $('pvR').innerHTML=RIB.map(([n,c],k)=>`<button class="dot" aria-pressed="${k===pv.r}" data-k="${k}" title="${n}" aria-label="Ribete ${n}" style="background:${c}"></button>`).join('');
-  $('pvTxt').textContent=`${m.n} · tela ${tn} · ribete ${rn.toLowerCase()}`;
-}
-$('pvM').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pv.m=+b.dataset.k;pvRender()}});
-$('pvT').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pv.t=+b.dataset.k;pvRender()}});
-$('pvR').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pv.r=+b.dataset.k;pvRender()}});
-$('pvAdd').addEventListener('click',()=>{const m=PV[pv.m];items.push({m:m.pi,t:T[pv.t][1],r:RIB[pv.r][0],q:1});act=items.length-1;grid();sw();bar();toast(`Sumaste: ${m.n} en ${T[pv.t][1]}`)});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(b){pv.m=+b.dataset.pv;pvRender();$('probador').scrollIntoView()}});
-$('sw').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t!=='x'){pv.t=+b.dataset.t;pvRender()}});
-chips();grid();sw();bar();pvRender();
+chips();grid();bar();
 }
 </script>
 </body>
