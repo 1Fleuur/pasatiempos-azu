@@ -52,7 +52,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 </style>
 <header class="top"><div class="wrap">
   <a class="brand" href="#inicio"><img src="img/logo.png" alt="">Pasatiempos Azu</a>
-  <nav class="nav"><a href="#como">Cómo pedir</a><a href="#catalogo">Modelos</a><a href="#telas">Telas</a><a href="#listos">Listos para llevar</a></nav>
+  <nav class="nav"><a href="#como">Cómo pedir</a><a href="#catalogo">Modelos</a><a href="#telas">Telas</a><a href="#probador">Probador</a><a href="#listos">Listos para llevar</a></nav>
   <a class="btn wa" href="https://wa.me/5491158234457" id="topWa">WhatsApp</a>
 </div></header>
 
@@ -113,6 +113,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .card h3{margin:0;font-size:19px;line-height:1.25}.card p{margin:0;color:var(--soft);font-size:15px;flex:1}
 .card .btn{align-self:flex-start;background:var(--rose);color:#fff;min-height:44px;padding:8px 18px;font-size:15px}
 .card.sel .btn{background:var(--mint)}
+.cbtn{display:flex;gap:8px;flex-wrap:wrap}.card .btn.ghost{background:transparent;color:var(--rose);border:2px dashed var(--rose)}
 </style>
 <section class="band" id="catalogo"><div class="wrap">
   <h2>Modelos</h2>
@@ -143,6 +144,36 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
     <img src="img/tela-surtido-3.jpg" alt="Surtido de telas estampadas" loading="lazy">
   </div>
   <p class="note">…y muchas más. La disponibilidad se confirma al hacer el pedido.</p>
+</div></section>
+
+<style>
+.prob{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.stage{background:var(--card);border-radius:28px;border:3px dashed var(--rose);padding:10px;position:sticky;top:84px}
+.stage svg{width:100%;height:auto;display:block}
+.stage p{margin:4px 8px 6px;font-size:13px;color:var(--soft);text-align:center}
+.ctl h3{font-size:16px;margin:18px 0 8px}.ctl h3:first-child{margin-top:0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.mini{all:unset;cursor:pointer;width:54px;height:54px;border-radius:14px;background-size:cover;background-position:center;border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
+.mini[aria-pressed=true]{border-color:var(--mint);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--mint)}
+.dot{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.mini:focus-visible,.dot:focus-visible{outline:3px solid var(--mus)}
+.sel-txt{margin:14px 0;font-weight:600}
+@media(max-width:760px){.prob{grid-template-columns:1fr}.stage{position:static}.stage svg{max-height:42vh;width:auto;max-width:100%;margin:0 auto}}
+</style>
+<section class="band" id="probador"><div class="wrap">
+  <h2>Mirá cómo queda</h2>
+  <p class="lead">Elegí un modelo, una tela y el color del ribete, y mirá una vista previa antes de pedir.</p>
+  <div class="prob">
+    <div class="stage"><div id="pvSvg"></div><p>Vista orientativa: el resultado final puede variar según el corte de la tela.</p></div>
+    <div class="ctl">
+      <h3>Modelo</h3><div class="chips" id="pvM" style="padding:0"></div>
+      <h3>Tela</h3><div class="row" id="pvT"></div>
+      <h3>Color del ribete y manijas</h3><div class="row" id="pvR"></div>
+      <p class="sel-txt" id="pvTxt"></p>
+      <button class="btn wa" id="pvAdd">Sumar al pedido</button>
+    </div>
+  </div>
 </div></section>
 
 <style>
@@ -232,6 +263,41 @@ const P=[
  {c:'Combos',n:'Combos combinados',d:'Bolso, neceser y funda en la misma tela. Un regalo que no falla.',f:['set-mariposas','set-naranja']},
 ];
 const T=[['tela-amapolas','Amapolas'],['tela-flores-negro','Flores sobre negro'],['tela-gatos','Gatitos'],['tela-lunas','Soles y lunas'],['tela-mariposas-lila','Mariposas lilas'],['tela-arcoiris','Arcoíris'],['tela-flores-azul','Flores en azul'],['tela-mariposas-noche','Mariposas de noche'],['tela-flores-rosa','Flores rosadas'],['tela-vaquitas','Vaquitas de San Antonio']];
+const RIB=[['Rosa','#e0577a'],['Fucsia','#c2185b'],['Naranja','#f07b3f'],['Rojo','#d93a35'],['Amarillo','#f2c230'],['Verde','#7cc242'],['Celeste','#4aa8e0'],['Violeta','#7b4fc9'],['Lila','#b39ddb'],['Negro','#2b2b2b']];
+const defs=f=>`<defs><pattern id="fab" patternUnits="userSpaceOnUse" x="40" y="20" width="340" height="360"><image href="img/${f}.jpg" width="340" height="360" preserveAspectRatio="xMidYMid slice"/></pattern>
+<linearGradient id="sh" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".2" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset=".8" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<linearGradient id="cy" y2="1" x2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+<linearGradient id="pvc" y2="1" x2=".3"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#e6f2f8" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".32"/></linearGradient></defs>`;
+const shadow=(y,w)=>`<ellipse cx="200" cy="${y}" rx="${w}" ry="13" fill="#000" opacity=".13"/>`;
+const tag=(x,y)=>`<rect x="${x}" y="${y}" width="30" height="20" rx="4" fill="#8a5a3c"/><rect x="${x+4}" y="${y+4}" width="22" height="12" rx="2" fill="none" stroke="#c99a73" stroke-dasharray="2 2"/>`;
+const shine=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} L${x1+18} ${y1} L${x2+18} ${y2} L${x2} ${y2}Z" fill="#fff" opacity=".28"/>`;
+function tote(r){return shadow(366,150)+
+ `<path d="M128 142 C128 30 182 30 182 142 M218 142 C218 30 272 30 272 142" fill="none" stroke="${r}" stroke-width="13" stroke-linecap="round"/>
+ <path d="M88 136 H312 L330 362 H70Z" fill="url(#fab)"/><path d="M88 136 H312 L330 362 H70Z" fill="url(#sh)"/>
+ <path d="M88 136 L70 362 H330 L312 136" fill="none" stroke="${r}" stroke-width="6" stroke-linejoin="round"/>
+ <rect x="84" y="128" width="232" height="16" rx="5" fill="${r}"/><line x1="100" y1="136" x2="300" y2="136" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-dasharray="2 3"/>
+ <path d="M79 238 H321 L330 362 H70Z" fill="url(#pvc)"/><rect x="77" y="232" width="246" height="10" rx="3" fill="${r}"/>`+shine(120,250,105,355)+shine(150,250,135,355).replace('.28','.14')+tag(185,250)}
+function enr(r){return shadow(322,150)+
+ `<path d="M160 172 C160 100 240 100 240 172" fill="none" stroke="${r}" stroke-width="14" stroke-linecap="round"/>
+ <rect x="60" y="165" width="280" height="145" rx="34" fill="url(#fab)"/><rect x="60" y="165" width="280" height="145" rx="34" fill="url(#cy)"/>
+ <path d="M62 262 H338 V276 Q338 308 306 308 H94 Q62 308 62 276Z" fill="url(#pvc)"/>`+shine(110,266,104,306)+
+ `<line x1="62" y1="262" x2="338" y2="262" stroke="${r}" stroke-width="7"/><rect x="60" y="165" width="280" height="145" rx="34" fill="none" stroke="${r}" stroke-width="9"/>
+ <circle cx="200" cy="262" r="8" fill="${r}" stroke="#fff" stroke-width="2"/>`+tag(185,205)}
+function nec(r){const top='M70 200 Q70 190 82 186 L122 160 Q128 156 138 156 H320 Q332 158 328 168 L300 196 Q292 202 282 202 H82Z',side='M300 200 L330 166 Q336 160 336 172 V282 Q336 292 328 300 L304 326 Z',front='M70 200 H302 V318 Q302 330 290 330 H82 Q70 330 70 318Z';return shadow(342,150)+
+ `<path d="${front}" fill="url(#fab)"/><path d="${front}" fill="url(#sh)"/>
+ <path d="${top}" fill="url(#fab)"/><path d="${top}" fill="#fff" opacity=".2"/>
+ <path d="${side}" fill="url(#fab)"/><path d="${side}" fill="#000" opacity=".3"/>
+ <path d="M102 180 H312" stroke="${r}" stroke-width="12" stroke-linecap="round"/><path d="M106 180 H308" stroke="#eee" stroke-width="4" stroke-dasharray="2 3"/>
+ <rect x="296" y="172" width="10" height="24" rx="3" fill="#c8c8c8" stroke="#888"/>
+ <path d="M336 210 C356 210 356 250 336 250" fill="none" stroke="${r}" stroke-width="8"/>
+ <path d="${front}" fill="none" stroke="${r}" stroke-width="7" stroke-linejoin="round"/><path d="${top}" fill="none" stroke="${r}" stroke-width="6" stroke-linejoin="round"/>`+tag(171,250)}
+function fun(r){return shadow(360,120)+
+ `<g transform="rotate(-4 200 205)"><rect x="110" y="62" width="190" height="285" rx="14" fill="url(#fab)"/><rect x="110" y="62" width="190" height="285" rx="14" fill="url(#sh)" opacity=".7"/>
+ <rect x="110" y="62" width="190" height="285" rx="14" fill="none" stroke="${r}" stroke-width="11"/>
+ <path d="M126 70 H292 V338" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-dasharray="2 3"/>
+ <rect x="286" y="336" width="12" height="28" rx="4" fill="${r}" stroke="#fff" stroke-width="2"/>`+tag(124,318)+`</g>`}
+const PV=[{n:'Bolso tote',pi:4,d:tote},{n:'Portacosméticos enrollable',pi:0,d:enr},{n:'Neceser',pi:3,d:nec},{n:'Funda para carpeta',pi:9,d:fun}];
+let pv={m:0,t:0,r:0};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
 const OTRA='Otra (la charlamos)';
@@ -246,13 +312,13 @@ function grid(){
   $('grid').innerHTML=P.map((p,i)=>(cat==='Todos'||p.c===cat)?`<article class="card${count(i)?' sel':''}">
    <div class="shots" data-i="${i}">${p.f.map((f,k)=>`<img src="img/${f}.jpg" alt="${esc(p.n)} ${k+1}" loading="lazy">`).join('')}</div>
    ${p.f.length>1?`<div class="dots" id="d${i}">${p.f.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`:''}
-   <div class="body"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><button class="btn" data-m="${i}">${count(i)?`En tu pedido (${count(i)}) · Sumar otro`:'Lo quiero'}</button></div></article>`:'').join('');
+   <div class="body"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="cbtn"><button class="btn" data-m="${i}">${count(i)?`En tu pedido (${count(i)}) · Sumar otro`:'Lo quiero'}</button>${PV.findIndex(v=>v.pi===i)>=0?`<button class="btn ghost" data-pv="${PV.findIndex(v=>v.pi===i)}">Probar telas</button>`:''}</div></div></article>`:'').join('');
   document.querySelectorAll('.shots').forEach(s=>s.addEventListener('scroll',()=>{const d=$('d'+s.dataset.i);if(!d)return;const k=Math.round(s.scrollLeft/s.clientWidth);[...d.children].forEach((e,j)=>e.classList.toggle('on',j===k))},{passive:true}));
 }
 function sw(){const cur=items[act]?.t;$('sw').innerHTML=T.map(([f,n],i)=>`<button class="tela" aria-pressed="${cur===n}" data-t="${i}"><img src="img/${f}.jpg" alt="" loading="lazy"><span>${esc(n)}</span></button>`).join('')+`<button class="tela" aria-pressed="${cur===OTRA}" data-t="x"><img src="img/tela-surtido-3.jpg" alt="" loading="lazy"><span>Otra tela</span></button>`}
 function msg(){
   const l=['¡Hola Azu! Vi tu página y quiero hacer un pedido:'];
-  items.forEach((x,k)=>l.push(`${k+1}. ${P[x.m].n} — tela: ${x.t||'a definir'}${x.q>1?` (x${x.q})`:''}`));
+  items.forEach((x,k)=>l.push(`${k+1}. ${P[x.m].n} — tela: ${x.t||'a definir'}${x.r?`, ribete ${x.r.toLowerCase()}`:''}${x.q>1?` (x${x.q})`:''}`));
   const d=$('det').value.trim();if(d)l.push('','Detalle: '+d);
   return l.join('\n');
 }
@@ -261,7 +327,7 @@ function bar(){
   const n=items.reduce((a,x)=>a+x.q,0),open=$('bar').classList.contains('open');
   $('sum').innerHTML=n?`<span class="n">${n}</span> Tu pedido <small>${n===1?'1 producto':n+' productos'}</small><span class="arr">${open?'Cerrar ▾':'Ver y editar ▴'}</span>`:`<span class="n">0</span> <small>Tu pedido está vacío: tocá "Lo quiero" en un modelo</small>`;
   $('sum').setAttribute('aria-expanded',open);
-  $('items').innerHTML=items.length?items.map((x,k)=>`<div class="it${k===act?' act':''}" data-k="${k}"><b>${esc(P[x.m].n)}</b>
+  $('items').innerHTML=items.length?items.map((x,k)=>`<div class="it${k===act?' act':''}" data-k="${k}"><b>${esc(P[x.m].n)}${x.r?` <small style="font-weight:600;color:var(--soft)">· ribete ${esc(x.r)}</small>`:''}</b>
     <div class="qty"><button data-q="-1" aria-label="Uno menos">−</button><span>${x.q}</span><button data-q="1" aria-label="Uno más">+</button></div>
     <button class="rm" data-rm aria-label="Quitar ${esc(P[x.m].n)}">×</button>
     <select aria-label="Tela para ${esc(P[x.m].n)}">${opts(x.t)}</select></div>`).join(''):'<p class="empty">Todavía no agregaste nada.</p>';
@@ -272,6 +338,7 @@ $('readyWa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('¡Hola Azu
 $('topWa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('¡Hola Azu! Vi tu página y tengo una consulta.');
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;chips();grid()});
 $('grid').addEventListener('click',e=>{
+  if(e.target.closest('[data-pv]'))return;
   const b=e.target.closest('[data-m]');
   if(b){const i=+b.dataset.m;items.push({m:i,t:null,q:1});act=items.length-1;grid();sw();bar();toast(`Sumaste: ${P[i].n}. Ahora elegí la tela 👇`);setTimeout(()=>$('telas').scrollIntoView(),700);return}
   const im=e.target.closest('.shots img');if(im){$('lbImg').src=im.src;$('lbImg').alt=im.alt;$('lb').classList.add('open');$('lbX').focus()}
@@ -291,7 +358,21 @@ $('det').addEventListener('input',bar);
 const close=()=>$('lb').classList.remove('open');
 $('lbX').addEventListener('click',close);$('lb').addEventListener('click',e=>{if(e.target===$('lb'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-chips();grid();sw();bar();
+function pvRender(){
+  const m=PV[pv.m],[f,tn]=T[pv.t],[rn,rc]=RIB[pv.r];
+  $('pvSvg').innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="${esc(m.n)} en tela ${esc(tn)} con ribete ${esc(rn)}">${defs(f)}${m.d(rc)}</svg>`;
+  $('pvM').innerHTML=PV.map((v,k)=>`<button class="chip" aria-pressed="${k===pv.m}" data-k="${k}">${esc(v.n)}</button>`).join('');
+  $('pvT').innerHTML=T.map(([f2,n],k)=>`<button class="mini" aria-pressed="${k===pv.t}" data-k="${k}" title="${esc(n)}" aria-label="Tela ${esc(n)}" style="background-image:url(img/${f2}.jpg)"></button>`).join('');
+  $('pvR').innerHTML=RIB.map(([n,c],k)=>`<button class="dot" aria-pressed="${k===pv.r}" data-k="${k}" title="${n}" aria-label="Ribete ${n}" style="background:${c}"></button>`).join('');
+  $('pvTxt').textContent=`${m.n} · tela ${tn} · ribete ${rn.toLowerCase()}`;
+}
+$('pvM').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pv.m=+b.dataset.k;pvRender()}});
+$('pvT').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pv.t=+b.dataset.k;pvRender()}});
+$('pvR').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pv.r=+b.dataset.k;pvRender()}});
+$('pvAdd').addEventListener('click',()=>{const m=PV[pv.m];items.push({m:m.pi,t:T[pv.t][1],r:RIB[pv.r][0],q:1});act=items.length-1;grid();sw();bar();toast(`Sumaste: ${m.n} en ${T[pv.t][1]}`)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(b){pv.m=+b.dataset.pv;pvRender();$('probador').scrollIntoView()}});
+$('sw').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t!=='x'){pv.t=+b.dataset.t;pvRender()}});
+chips();grid();sw();bar();pvRender();
 }
 </script>
 </body>
