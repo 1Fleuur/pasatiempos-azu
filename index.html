@@ -149,7 +149,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 <style>
 .prob{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .stage{background:var(--card);border-radius:28px;border:3px dashed var(--rose);padding:10px;position:sticky;top:84px}
-.stage svg{width:100%;height:auto;display:block}
+.stage canvas{width:100%;height:auto;display:block;border-radius:18px;transition:opacity .2s}.stage canvas.busy{opacity:.6}
 .stage p{margin:4px 8px 6px;font-size:13px;color:var(--soft);text-align:center}
 .ctl h3{font-size:16px;margin:18px 0 8px}.ctl h3:first-child{margin-top:0}
 .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -159,13 +159,13 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
 .mini:focus-visible,.dot:focus-visible{outline:3px solid var(--mus)}
 .sel-txt{margin:14px 0;font-weight:600}
-@media(max-width:760px){.prob{grid-template-columns:1fr}.stage{position:static}.stage svg{max-height:42vh;width:auto;max-width:100%;margin:0 auto}}
+@media(max-width:760px){.prob{grid-template-columns:1fr}.stage{position:static}.stage canvas{max-height:46vh;width:auto;max-width:100%;margin:0 auto}}
 </style>
 <section class="band" id="probador"><div class="wrap">
   <h2>Mirá cómo queda</h2>
   <p class="lead">Elegí un modelo, una tela y el color del ribete, y mirá una vista previa antes de pedir.</p>
   <div class="prob">
-    <div class="stage"><div id="pvSvg"></div><p>Vista orientativa: el resultado final puede variar según el corte de la tela.</p></div>
+    <div class="stage"><canvas id="pvCan" role="img" width="750" height="1000"></canvas><p id="pvNote">Simulación sobre una foto real de un trabajo de Azu. El resultado final puede variar según el corte de la tela.</p></div>
     <div class="ctl">
       <h3>Modelo</h3><div class="chips" id="pvM" style="padding:0"></div>
       <h3>Tela</h3><div class="row" id="pvT"></div>
@@ -264,39 +264,36 @@ const P=[
 ];
 const T=[['tela-amapolas','Amapolas'],['tela-flores-negro','Flores sobre negro'],['tela-gatos','Gatitos'],['tela-lunas','Soles y lunas'],['tela-mariposas-lila','Mariposas lilas'],['tela-arcoiris','Arcoíris'],['tela-flores-azul','Flores en azul'],['tela-mariposas-noche','Mariposas de noche'],['tela-flores-rosa','Flores rosadas'],['tela-vaquitas','Vaquitas de San Antonio']];
 const RIB=[['Rosa','#e0577a'],['Fucsia','#c2185b'],['Naranja','#f07b3f'],['Rojo','#d93a35'],['Amarillo','#f2c230'],['Verde','#7cc242'],['Celeste','#4aa8e0'],['Violeta','#7b4fc9'],['Lila','#b39ddb'],['Negro','#2b2b2b']];
-const defs=f=>`<defs><pattern id="fab" patternUnits="userSpaceOnUse" x="40" y="20" width="340" height="360"><image href="img/${f}.jpg" width="340" height="360" preserveAspectRatio="xMidYMid slice"/></pattern>
-<linearGradient id="sh" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".2" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset=".8" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
-<linearGradient id="cy" y2="1" x2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
-<linearGradient id="pvc" y2="1" x2=".3"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#e6f2f8" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".32"/></linearGradient></defs>`;
-const shadow=(y,w)=>`<ellipse cx="200" cy="${y}" rx="${w}" ry="13" fill="#000" opacity=".13"/>`;
-const tag=(x,y)=>`<rect x="${x}" y="${y}" width="30" height="20" rx="4" fill="#8a5a3c"/><rect x="${x+4}" y="${y+4}" width="22" height="12" rx="2" fill="none" stroke="#c99a73" stroke-dasharray="2 2"/>`;
-const shine=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} L${x1+18} ${y1} L${x2+18} ${y2} L${x2} ${y2}Z" fill="#fff" opacity=".28"/>`;
-function tote(r){return shadow(366,150)+
- `<path d="M128 142 C128 30 182 30 182 142 M218 142 C218 30 272 30 272 142" fill="none" stroke="${r}" stroke-width="13" stroke-linecap="round"/>
- <path d="M88 136 H312 L330 362 H70Z" fill="url(#fab)"/><path d="M88 136 H312 L330 362 H70Z" fill="url(#sh)"/>
- <path d="M88 136 L70 362 H330 L312 136" fill="none" stroke="${r}" stroke-width="6" stroke-linejoin="round"/>
- <rect x="84" y="128" width="232" height="16" rx="5" fill="${r}"/><line x1="100" y1="136" x2="300" y2="136" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-dasharray="2 3"/>
- <path d="M79 238 H321 L330 362 H70Z" fill="url(#pvc)"/><rect x="77" y="232" width="246" height="10" rx="3" fill="${r}"/>`+shine(120,250,105,355)+shine(150,250,135,355).replace('.28','.14')+tag(185,250)}
-function enr(r){return shadow(322,150)+
- `<path d="M160 172 C160 100 240 100 240 172" fill="none" stroke="${r}" stroke-width="14" stroke-linecap="round"/>
- <rect x="60" y="165" width="280" height="145" rx="34" fill="url(#fab)"/><rect x="60" y="165" width="280" height="145" rx="34" fill="url(#cy)"/>
- <path d="M62 262 H338 V276 Q338 308 306 308 H94 Q62 308 62 276Z" fill="url(#pvc)"/>`+shine(110,266,104,306)+
- `<line x1="62" y1="262" x2="338" y2="262" stroke="${r}" stroke-width="7"/><rect x="60" y="165" width="280" height="145" rx="34" fill="none" stroke="${r}" stroke-width="9"/>
- <circle cx="200" cy="262" r="8" fill="${r}" stroke="#fff" stroke-width="2"/>`+tag(185,205)}
-function nec(r){const top='M70 200 Q70 190 82 186 L122 160 Q128 156 138 156 H320 Q332 158 328 168 L300 196 Q292 202 282 202 H82Z',side='M300 200 L330 166 Q336 160 336 172 V282 Q336 292 328 300 L304 326 Z',front='M70 200 H302 V318 Q302 330 290 330 H82 Q70 330 70 318Z';return shadow(342,150)+
- `<path d="${front}" fill="url(#fab)"/><path d="${front}" fill="url(#sh)"/>
- <path d="${top}" fill="url(#fab)"/><path d="${top}" fill="#fff" opacity=".2"/>
- <path d="${side}" fill="url(#fab)"/><path d="${side}" fill="#000" opacity=".3"/>
- <path d="M102 180 H312" stroke="${r}" stroke-width="12" stroke-linecap="round"/><path d="M106 180 H308" stroke="#eee" stroke-width="4" stroke-dasharray="2 3"/>
- <rect x="296" y="172" width="10" height="24" rx="3" fill="#c8c8c8" stroke="#888"/>
- <path d="M336 210 C356 210 356 250 336 250" fill="none" stroke="${r}" stroke-width="8"/>
- <path d="${front}" fill="none" stroke="${r}" stroke-width="7" stroke-linejoin="round"/><path d="${top}" fill="none" stroke="${r}" stroke-width="6" stroke-linejoin="round"/>`+tag(171,250)}
-function fun(r){return shadow(360,120)+
- `<g transform="rotate(-4 200 205)"><rect x="110" y="62" width="190" height="285" rx="14" fill="url(#fab)"/><rect x="110" y="62" width="190" height="285" rx="14" fill="url(#sh)" opacity=".7"/>
- <rect x="110" y="62" width="190" height="285" rx="14" fill="none" stroke="${r}" stroke-width="11"/>
- <path d="M126 70 H292 V338" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-dasharray="2 3"/>
- <rect x="286" y="336" width="12" height="28" rx="4" fill="${r}" stroke="#fff" stroke-width="2"/>`+tag(124,318)+`</g>`}
-const PV=[{n:'Bolso tote',pi:4,d:tote},{n:'Portacosméticos enrollable',pi:0,d:enr},{n:'Neceser',pi:3,d:nec},{n:'Funda para carpeta',pi:9,d:fun}];
+const PH={tote:{base:'bolso-floral-amarillo',w:750,h:1000,box:[54,188,657,742,1],ribL:.675},enr:{base:'enrollable-corgi',w:1000,h:973,box:[41,93,865,742,0.7],ribL:.506},nec:{base:'neceser-floral',w:1000,h:778,box:[87,87,799,650,0.9],ribL:.215},fun:{base:'carpeta-ositos',w:773,h:1000,box:[144,102,406,536,1],ribL:.57}};
+const PV=[{n:'Bolso tote',pi:4,k:'tote'},{n:'Portacosméticos enrollable',pi:0,k:'enr'},{n:'Neceser',pi:3,k:'nec'},{n:'Funda para carpeta',pi:9,k:'fun'}];
+const imgC={},pixC={};
+const loadImg=src=>imgC[src]||(imgC[src]=new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src}));
+function px(img,w,h,box){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
+  if(box){const[bx,by,bw,bh,z]=box,iw=img.naturalWidth,ih=img.naturalHeight,s=Math.max(bw/iw,bh/ih)*z,tw=iw*s,th=ih*s;
+    for(let j=0;by+j*th<by+bh;j++)for(let i=0;bx+i*tw<bx+bw;i++){x.save();x.translate(bx+i*tw+(i%2?tw:0),by+j*th+(j%2?th:0));x.scale(i%2?-1:1,j%2?-1:1);x.drawImage(img,0,0,tw,th);x.restore()}
+  }else x.drawImage(img,0,0,w,h);
+  return x.getImageData(0,0,w,h).data}
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+let pvSeq=0;
+async function pvPaint(){
+  const seq=++pvSeq,k=PV[pv.m].k,m=PH[k],[f]=T[pv.t],rc=hex(RIB[pv.r][1]);
+  const cv=$('pvCan');cv.classList.add('busy');
+  try{
+    const kb=k+'|b',km=k+'|m',kf=k+'|'+f;
+    if(!pixC[kb])pixC[kb]=px(await loadImg('img/'+m.base+'.jpg'),m.w,m.h);
+    if(!pixC[km])pixC[km]=px(await loadImg('img/map-'+k+'.png'),m.w,m.h);
+    if(!pixC[kf])pixC[kf]=px(await loadImg('img/'+f+'.jpg'),m.w,m.h,m.box);
+    if(seq!==pvSeq)return;
+    const B=pixC[kb],M=pixC[km],F=pixC[kf];cv.width=m.w;cv.height=m.h;
+    const ctx=cv.getContext('2d'),out=ctx.createImageData(m.w,m.h),O=out.data;
+    for(let i=0;i<O.length;i+=4){
+      const fa=M[i]/255,ra=M[i+1]/255,sh=M[i+2]/127.5*.94,L=(.299*B[i]+.587*B[i+1]+.114*B[i+2])/255/m.ribL;
+      for(let c=0;c<3;c++){let v=B[i+c]*(1-fa)+F[i+c]*sh*fa;v=v*(1-ra)+Math.min(255,rc[c]*L)*ra;O[i+c]=v}
+      O[i+3]=255}
+    ctx.putImageData(out,0,0);
+  }catch(e){$('pvNote').textContent='No se pudo cargar la vista previa. Probá recargar la página.'}
+  cv.classList.remove('busy');
+}
 let pv={m:0,t:0,r:0};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
@@ -360,7 +357,7 @@ $('lbX').addEventListener('click',close);$('lb').addEventListener('click',e=>{if
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 function pvRender(){
   const m=PV[pv.m],[f,tn]=T[pv.t],[rn,rc]=RIB[pv.r];
-  $('pvSvg').innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="${esc(m.n)} en tela ${esc(tn)} con ribete ${esc(rn)}">${defs(f)}${m.d(rc)}</svg>`;
+  $('pvCan').setAttribute('aria-label',`${m.n} en tela ${tn} con ribete ${rn}`);pvPaint();
   $('pvM').innerHTML=PV.map((v,k)=>`<button class="chip" aria-pressed="${k===pv.m}" data-k="${k}">${esc(v.n)}</button>`).join('');
   $('pvT').innerHTML=T.map(([f2,n],k)=>`<button class="mini" aria-pressed="${k===pv.t}" data-k="${k}" title="${esc(n)}" aria-label="Tela ${esc(n)}" style="background-image:url(img/${f2}.jpg)"></button>`).join('');
   $('pvR').innerHTML=RIB.map(([n,c],k)=>`<button class="dot" aria-pressed="${k===pv.r}" data-k="${k}" title="${n}" aria-label="Ribete ${n}" style="background:${c}"></button>`).join('');
