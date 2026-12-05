@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasatiempos Azu</title>
+<meta name="description" content="Bolsos, neceseres, portacosméticos, organizadores y cartucheras hechos a mano, con la tela que elijas. Pedidos por WhatsApp.">
+<meta property="og:title" content="Pasatiempos Azu — hecho a mano, con la tela que elijas">
+<meta property="og:description" content="Elegí el modelo, elegí la tela y pedilo por WhatsApp.">
+<meta property="og:image" content="https://1fleuur.github.io/pasatiempos-azu/img/compartir.jpg">
+<meta property="og:url" content="https://1fleuur.github.io/pasatiempos-azu/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png">
+<link rel="artifact-thumbnail" href="img/compartir.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, artesanal, cercana — como hablar con la costurera del barrio.
+   IDEA: un costurero: costuras punteadas, etiquetas de cuero, telas como muestrario.
+   PICTURE: collage de trabajos reales cosidos con pespunte, como el corazón del logo.
+   COLOUR: crema cálido, rosa coral (logo) dominante, verde menta de la máquina, mostaza de acento.
+   TYPE: Pacifico (como la letra del logo) para títulos; Nunito para leer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf5,#1d1517);--card:light-dark(#ffffff,#2a1f22);--ink:light-dark(#3a2a2e,#f6ebe8);--soft:light-dark(#7a6468,#c9b4b5);
+--rose:light-dark(#cf5670,#f08aa0);--rose-bg:light-dark(#fbe4e8,#3a2329);--mint:light-dark(#3fb592,#6fd8b6);--mint-bg:light-dark(#e3f5ee,#1f3330);--mus:#f2bc57;--line:light-dark(#ecdcd9,#43333a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,44px);color:var(--rose)}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:0;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.wa{background:#1fa855;color:#fff}.wa:hover{background:#178a45}
+.ghost{background:transparent;color:var(--rose);border:2px dashed var(--rose)}
+:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:400 22px Pacifico,cursive;margin-right:auto}
+.brand img{width:48px;height:48px;border-radius:50%}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:10px}.nav a:hover{background:var(--rose-bg)}
+@media(max-width:760px){.nav{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio"><img src="img/logo.png" alt="">Pasatiempos Azu</a>
+  <nav class="nav"><a href="#como">Cómo pedir</a><a href="#catalogo">Modelos</a><a href="#telas">Telas</a><a href="#listos">Listos para llevar</a></nav>
+  <a class="btn wa" href="https://wa.me/5491158234457" id="topWa">WhatsApp</a>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);color:var(--ink)}.hero h1 span{color:var(--rose)}
+.hero p{font-size:19px;color:var(--soft);max-width:46ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.collage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));aspect-ratio:1/1;gap:12px}
+.collage figure{margin:0;border-radius:22px;overflow:hidden;border:3px dashed var(--rose);padding:5px;background:var(--card);box-shadow:0 10px 24px rgb(120 50 60/.14)}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+.c1{grid-area:1/1/5/4;transform:rotate(-2deg)}.c2{grid-area:1/4/4/7;transform:rotate(2deg);border-color:var(--mint)!important}
+.c3{grid-area:4/4/7/7;transform:rotate(-1.5deg)}.c4{grid-area:5/1/7/4;transform:rotate(1.5deg);border-color:var(--mus)!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.collage{max-width:460px;margin:0 auto;width:100%}}
+</style>
+<section class="band" id="inicio"><div class="wrap hero">
+  <div>
+    <h1>Hecho a mano, <span>con la tela que elijas</span></h1>
+    <p>Bolsos, neceseres, portacosméticos, organizadores y cartucheras cosidos uno por uno. Elegís el modelo, elegís la tela y Azu te lo hace a medida.</p>
+    <div class="acts"><a class="btn wa" href="#catalogo">Armar mi pedido</a><a class="btn ghost" href="#telas">Ver telas</a></div>
+  </div>
+  <div class="collage" aria-hidden="true">
+    <figure class="c1"><img src="img/enrollable-corgi.jpg" alt=""></figure>
+    <figure class="c2"><img src="img/neceser-trio.jpg" alt=""></figure>
+    <figure class="c3"><img src="img/bolso-floral-amarillo.jpg" alt=""></figure>
+    <figure class="c4"><img src="img/tela-amapolas.jpg" alt=""></figure>
+  </div>
+</div></section>
+
+<style>
+#como{background:var(--rose-bg)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:0}
+.steps li{background:var(--card);border-radius:20px;padding:22px;border:2px dashed var(--line)}
+.steps b{display:block;font:400 26px Pacifico,cursive;color:var(--rose);margin-bottom:4px}
+.steps p{margin:0;color:var(--soft)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="como"><div class="wrap">
+  <h2>Cómo pedir</h2>
+  <ol class="steps">
+    <li><b>Elegí el modelo</b><p>Tocá "Lo quiero" en el modelo que te guste. Podés sumar todos los que quieras.</p></li>
+    <li><b>Elegí la tela</b><p>Mirá el muestrario y marcá tu favorita. Si buscás otra, la charlamos.</p></li>
+    <li><b>Mandalo por WhatsApp</b><p>Se arma el mensaje solo. Azu te responde con precio y tiempo de entrega.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 16px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Nunito,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s}
+.card.sel{outline:3px solid var(--rose);outline-offset:2px}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/5;scrollbar-width:none;background:var(--rose-bg)}
+.shots img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.dots{display:flex;gap:5px;justify-content:center;padding:8px 0 0}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--rose)}
+.card .body{padding:12px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:19px;line-height:1.25}.card p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.card .btn{align-self:flex-start;background:var(--rose);color:#fff;min-height:44px;padding:8px 18px;font-size:15px}
+.card.sel .btn{background:var(--mint)}
+</style>
+<section class="band" id="catalogo"><div class="wrap">
+  <h2>Modelos</h2>
+  <p class="lead">Cada modelo se puede hacer en la tela que quieras. Las fotos son trabajos que ya hizo: deslizá para ver más.</p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#telas{background:var(--mint-bg)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.tela{all:unset;cursor:pointer;display:block;background:var(--card);border-radius:18px;padding:6px;border:3px dashed transparent;text-align:center}
+.tela img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:13px;display:block}
+.tela span{display:block;font-weight:600;font-size:14px;padding:6px 4px 2px}
+.tela[aria-pressed=true]{border-color:var(--mint)}
+.tela:focus-visible{outline:3px solid var(--mus)}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.more img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+</style>
+<section class="band" id="telas"><div class="wrap">
+  <h2 style="color:var(--mint)">Elegí tu tela</h2>
+  <p class="lead">Una muestra de las telas que suele usar. Van cambiando según lo que consigue, así que si no ves la que buscás, preguntá.</p>
+  <div class="sw" id="sw"></div>
+  <div class="more" aria-label="Más telas">
+    <img src="img/tela-surtido-1.jpg" alt="Surtido de telas floreadas" loading="lazy">
+    <img src="img/tela-surtido-2.jpg" alt="Surtido de telas cuadrillé y corazones" loading="lazy">
+    <img src="img/tela-surtido-3.jpg" alt="Surtido de telas estampadas" loading="lazy">
+  </div>
+  <p class="note">…y muchas más. La disponibilidad se confirma al hacer el pedido.</p>
+</div></section>
+
+<style>
+.ready{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--card);border-radius:28px;padding:clamp(20px,4vw,40px);border:3px dashed var(--mus)}
+.ready .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ready .pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+@media(max-width:760px){.ready{grid-template-columns:1fr}}
+</style>
+<section class="band" id="listos"><div class="wrap ready">
+  <div>
+    <h2>¿Lo necesitás ya?</h2>
+    <p class="lead">A veces hay piezas terminadas, listas para llevar. Cambian todo el tiempo, así que lo más fácil es preguntar qué hay hoy.</p>
+    <a class="btn wa" id="readyWa" href="#">Preguntar qué hay disponible</a>
+  </div>
+  <div class="pics" aria-hidden="true"><img src="img/neceser-glitter-rojo.jpg" alt="" loading="lazy"><img src="img/enrollable-mariposas.jpg" alt="" loading="lazy"><img src="img/bolso-margaritas.jpg" alt="" loading="lazy"></div>
+</div></section>
+
+<style>
+.foot{text-align:center;color:var(--soft);font-size:15px;border-top:2px dashed var(--line)}
+.foot img{width:96px;border-radius:50%}.foot a{color:var(--rose);font-weight:800}
+</style>
+<footer class="band foot"><div class="wrap">
+  <img src="img/logo.png" alt="Logo de Pasatiempos Azu">
+  <p>Bolsos, cartucheras, portacosméticos, organizadores y mucho más.<br>
+  WhatsApp: <b>11 5823-4457</b> · Instagram: <a href="https://www.instagram.com/pasatiemposazu/">@pasatiemposazu</a></p>
+  <p>Precios, envíos y retiro: se coordinan por WhatsApp.</p>
+</div></footer>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:3px dashed var(--rose);box-shadow:0 -8px 24px rgb(0 0 0/.12);padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sum{all:unset;cursor:pointer;flex:1 1 220px;display:flex;align-items:center;gap:10px;min-height:46px;font-weight:800}
+.sum .n{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:999px;background:var(--rose);color:#fff;font-size:15px;padding:0 8px}
+.sum small{font-weight:600;color:var(--soft)}.sum .arr{margin-left:auto;color:var(--rose);font-size:15px}
+.panel{display:none;width:100%;max-height:52vh;overflow:auto;border-top:1px solid var(--line);padding-top:10px}
+.bar.open .panel{display:block}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.it.act{background:var(--rose-bg);border-radius:12px;padding-inline:8px}
+.it b{font-size:15px}.it select{grid-column:1/2;min-height:40px;font:15px Nunito,sans-serif;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+.qty{display:flex;align-items:center;gap:4px;grid-row:1/3;grid-column:2}
+.qty button,.rm{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 18px Nunito,sans-serif;cursor:pointer}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.rm{grid-row:1/3;grid-column:3;color:var(--rose)}
+.empty{color:var(--soft);padding:8px 0;margin:0}
+.panel input{width:100%;margin-top:10px;min-height:44px;font:16px Nunito,sans-serif;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.bar .wa[aria-disabled=true]{opacity:.5;pointer-events:none}
+@media(max-width:600px){.bar .wa{width:100%;justify-content:center}body{padding-bottom:130px}}
+.toast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,20px);opacity:0;z-index:40;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="bar" id="bar" role="region" aria-label="Tu pedido"><div class="wrap">
+  <button class="sum" id="sum" aria-expanded="false" aria-controls="panel"></button>
+  <a class="btn wa" id="send" href="#">Pedir por WhatsApp</a>
+  <div class="panel" id="panel">
+    <div id="items"></div>
+    <input id="det" placeholder="Tu nombre o algún detalle (opcional)" aria-label="Tu nombre o detalle del pedido">
+  </div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgb(20 10 12/.88);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.open{display:flex}.lb img{max-width:100%;max-height:90vh;border-radius:16px}
+.lb button{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;font-size:26px;cursor:pointer;background:#fff;color:#333}
+</style>
+<div class="lb" id="lb" role="dialog" aria-label="Foto ampliada"><img id="lbImg" alt=""><button id="lbX" aria-label="Cerrar">×</button></div>
+
+<script>
+{
+const PHONE='5491158234457';
+const P=[
+ {c:'Portacosméticos',n:'Portacosméticos enrollable',d:'Se enrolla, se cierra con una tira y se cuelga. Bolsillos transparentes con cierre para ver todo de un vistazo.',f:['enrollable-corgi','enrollable-mariposas','enrollable-floral-azul','enrollable-abierto','enrollable-colores']},
+ {c:'Portacosméticos',n:'Organizador colgante',d:'Se abre en varios bolsillos con cierre. Ideal para viajes o para tener todo ordenado en el baño.',f:['colgante-abierto','enrollable-violeta']},
+ {c:'Neceseres',n:'Neceser con frente de glitter',d:'Frente transparente con brillos, manija y cierres decorados.',f:['neceser-glitter-rojo','neceser-lila','neceser-rosa','neceser-trio']},
+ {c:'Neceseres',n:'Neceser cosmetiquero',d:'Amplio, con cierre y forro. En varios tamaños.',f:['neceser-floral','neceser-arcoiris','neceser-celeste','neceser-leopardo']},
+ {c:'Bolsos',n:'Bolso tote',d:'Bolso grande con manijas y bolsillo frontal. Para el día a día, la facu o la playa.',f:['bolso-floral-amarillo','bolso-floral-rojo','bolso-floral-negro','bolso-azul','bolso-margaritas','bolso-rosa']},
+ {c:'Bolsos',n:'Bolso organizador',d:'Se abre como un libro, con bolsillos transparentes por dentro.',f:['bolso-mariposas','bolso-lunas']},
+ {c:'Escolar y arte',n:'Organizador de útiles',d:'Bolsillos transparentes para cuadernos, lápices y fibras, con manijas para llevarlo.',f:['escolar-abierto','escolar-violeta','escolar-lila']},
+ {c:'Escolar y arte',n:'Cartuchera enrollable',d:'Muchos compartimentos para lápices y fibras, se enrolla y se lleva a todos lados.',f:['escolar-lapices']},
+ {c:'Escolar y arte',n:'Portapinceles',d:'Enrollable, con divisiones para pinceles o lápices y lazo para cerrarlo.',f:['portapinceles']},
+ {c:'Fundas y carpetas',n:'Funda para carpeta o agenda',d:'Con cierre para que no se pierda ninguna hoja. Se hace a la medida de tu carpeta.',f:['carpeta-gatitos','carpeta-agenda','carpeta-colibri','carpeta-lunas','carpeta-ositos','carpeta-set']},
+ {c:'Mate y viandas',n:'Matera',d:'Para llevar termo, mate y botella, con correa para colgar.',f:['matera']},
+ {c:'Mate y viandas',n:'Porta botella',d:'Funda con correa para la botella o el termo.',f:['porta-botella']},
+ {c:'Mate y viandas',n:'Set yerbero y azucarero',d:'Bolsitas con nombre para yerba, azúcar y lo que quieras.',f:['set-yerbero','set-mate']},
+ {c:'Casa',n:'Organizador para reposera',d:'Se cuelga del respaldo: bolsillo para el celu, el protector o un libro.',f:['reposera-floral','reposera-uso']},
+ {c:'Casa',n:'Estuches redondos',d:'Estuches con tapa y cierre para guardar de todo.',f:['redondos','redondos-2']},
+ {c:'Combos',n:'Combos combinados',d:'Bolso, neceser y funda en la misma tela. Un regalo que no falla.',f:['set-mariposas','set-naranja']},
+];
+const T=[['tela-amapolas','Amapolas'],['tela-flores-negro','Flores sobre negro'],['tela-gatos','Gatitos'],['tela-lunas','Soles y lunas'],['tela-mariposas-lila','Mariposas lilas'],['tela-arcoiris','Arcoíris'],['tela-flores-azul','Flores en azul'],['tela-mariposas-noche','Mariposas de noche'],['tela-flores-rosa','Flores rosadas'],['tela-vaquitas','Vaquitas de San Antonio']];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+const OTRA='Otra (la charlamos)';
+let items=[],act=-1,cat='Todos';
+try{const s=JSON.parse(localStorage.getItem('azu-pedido')||'[]');if(Array.isArray(s))items=s.filter(x=>P[x.m]&&x.q>0);act=items.length-1}catch(e){}
+const save=()=>{try{localStorage.setItem('azu-pedido',JSON.stringify(items))}catch(e){}};
+const count=i=>items.filter(x=>x.m===i).reduce((a,x)=>a+x.q,0);
+let tt;function toast(t){if($('bar').classList.contains('open'))return;const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+const cats=['Todos',...new Set(P.map(p=>p.c))];
+function chips(){$('chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+function grid(){
+  $('grid').innerHTML=P.map((p,i)=>(cat==='Todos'||p.c===cat)?`<article class="card${count(i)?' sel':''}">
+   <div class="shots" data-i="${i}">${p.f.map((f,k)=>`<img src="img/${f}.jpg" alt="${esc(p.n)} ${k+1}" loading="lazy">`).join('')}</div>
+   ${p.f.length>1?`<div class="dots" id="d${i}">${p.f.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`:''}
+   <div class="body"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><button class="btn" data-m="${i}">${count(i)?`En tu pedido (${count(i)}) · Sumar otro`:'Lo quiero'}</button></div></article>`:'').join('');
+  document.querySelectorAll('.shots').forEach(s=>s.addEventListener('scroll',()=>{const d=$('d'+s.dataset.i);if(!d)return;const k=Math.round(s.scrollLeft/s.clientWidth);[...d.children].forEach((e,j)=>e.classList.toggle('on',j===k))},{passive:true}));
+}
+function sw(){const cur=items[act]?.t;$('sw').innerHTML=T.map(([f,n],i)=>`<button class="tela" aria-pressed="${cur===n}" data-t="${i}"><img src="img/${f}.jpg" alt="" loading="lazy"><span>${esc(n)}</span></button>`).join('')+`<button class="tela" aria-pressed="${cur===OTRA}" data-t="x"><img src="img/tela-surtido-3.jpg" alt="" loading="lazy"><span>Otra tela</span></button>`}
+function msg(){
+  const l=['¡Hola Azu! Vi tu página y quiero hacer un pedido:'];
+  items.forEach((x,k)=>l.push(`${k+1}. ${P[x.m].n} — tela: ${x.t||'a definir'}${x.q>1?` (x${x.q})`:''}`));
+  const d=$('det').value.trim();if(d)l.push('','Detalle: '+d);
+  return l.join('\n');
+}
+const opts=sel=>['',...T.map(t=>t[1]),OTRA].map(n=>`<option value="${esc(n)}"${n===(sel||'')?' selected':''}>${n?esc(n):'Elegí la tela…'}</option>`).join('');
+function bar(){
+  const n=items.reduce((a,x)=>a+x.q,0),open=$('bar').classList.contains('open');
+  $('sum').innerHTML=n?`<span class="n">${n}</span> Tu pedido <small>${n===1?'1 producto':n+' productos'}</small><span class="arr">${open?'Cerrar ▾':'Ver y editar ▴'}</span>`:`<span class="n">0</span> <small>Tu pedido está vacío: tocá "Lo quiero" en un modelo</small>`;
+  $('sum').setAttribute('aria-expanded',open);
+  $('items').innerHTML=items.length?items.map((x,k)=>`<div class="it${k===act?' act':''}" data-k="${k}"><b>${esc(P[x.m].n)}</b>
+    <div class="qty"><button data-q="-1" aria-label="Uno menos">−</button><span>${x.q}</span><button data-q="1" aria-label="Uno más">+</button></div>
+    <button class="rm" data-rm aria-label="Quitar ${esc(P[x.m].n)}">×</button>
+    <select aria-label="Tela para ${esc(P[x.m].n)}">${opts(x.t)}</select></div>`).join(''):'<p class="empty">Todavía no agregaste nada.</p>';
+  const s=$('send');s.setAttribute('aria-disabled',!n);s.href=n?'https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg()):'#';
+  save();
+}
+$('readyWa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('¡Hola Azu! Vi tu página. ¿Qué tenés listo para entregar hoy?');
+$('topWa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('¡Hola Azu! Vi tu página y tengo una consulta.');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;chips();grid()});
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-m]');
+  if(b){const i=+b.dataset.m;items.push({m:i,t:null,q:1});act=items.length-1;grid();sw();bar();toast(`Sumaste: ${P[i].n}. Ahora elegí la tela 👇`);setTimeout(()=>$('telas').scrollIntoView(),700);return}
+  const im=e.target.closest('.shots img');if(im){$('lbImg').src=im.src;$('lbImg').alt=im.alt;$('lb').classList.add('open');$('lbX').focus()}
+});
+$('sw').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const n=b.dataset.t==='x'?OTRA:T[+b.dataset.t][1];
+  if(!items[act]){toast('Primero elegí un modelo y después la tela');$('catalogo').scrollIntoView();return}
+  items[act].t=n;sw();bar();toast(`Listo: ${P[items[act].m].n} en tela ${n}. Podés sumar otro modelo.`)});
+$('sum').addEventListener('click',()=>{if(!items.length){$('catalogo').scrollIntoView();return}$('bar').classList.toggle('open');bar()});
+$('items').addEventListener('click',e=>{const r=e.target.closest('[data-k]');if(!r)return;const k=+r.dataset.k;
+  const q=e.target.closest('[data-q]');
+  if(q){items[k].q=Math.max(1,Math.min(20,items[k].q+ +q.dataset.q))}
+  else if(e.target.closest('[data-rm]')){items.splice(k,1);if(act>=items.length)act=items.length-1;else if(act>k)act--}
+  else if(e.target.tagName!=='SELECT'){act=k;sw();toast('Elegí la tela para este producto');}
+  grid();sw();bar()});
+$('items').addEventListener('change',e=>{const r=e.target.closest('[data-k]');if(!r)return;items[+r.dataset.k].t=e.target.value||null;act=+r.dataset.k;sw();bar()});
+$('det').addEventListener('input',bar);
+const close=()=>$('lb').classList.remove('open');
+$('lbX').addEventListener('click',close);$('lb').addEventListener('click',e=>{if(e.target===$('lb'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+chips();grid();sw();bar();
+}
+</script>
+</body>
+</html>
